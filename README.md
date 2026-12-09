@@ -2,6 +2,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/nph-client.svg)](https://pypi.org/project/nph-client/)
 [![Python versions](https://img.shields.io/pypi/pyversions/nph-client.svg)](https://pypi.org/project/nph-client/)
+[![CI](https://github.com/nphunisanta/nph-client/actions/workflows/ci.yml/badge.svg)](https://github.com/nphunisanta/nph-client/actions/workflows/ci.yml)
 [![Software License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Data License: CC BY-NC 4.0](https://img.shields.io/badge/Data%20License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24142963.svg)](https://doi.org/10.5281/zenodo.24142963)
@@ -57,8 +58,8 @@ df_measurements = client.get_measurements(
 
 ```python
 df_forecasts = client.get_forecasts(
-    stations=[310],       # Cota-200 (Cubatão)
-    model_id="WRF 3km",   # ou 1 (ver Glossário; distinto do ID centralizador de /sources)
+    stations=[310],           # Cota-200 (Cubatão)
+    model_id="WRF 3km",       # ou 1 (ver Glossário; distinto do ID centralizador de /sources)
     param_id="Precipitação",  # ou 2
     start_date="2026-01-01",
     end_date="2026-01-03",
@@ -121,15 +122,27 @@ plot_series(
 plt.show()
 ```
 
+## Contribuindo
+
+Contribuições são bem-vindas exclusivamente via **Fork e Pull Request** voltados para a branch `main`. Consulte o passo a passo completo em [CONTRIBUTING.md](CONTRIBUTING.md).
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+ruff check src tests
+```
+
+Os testes unitários rodam totalmente offline (sem necessidade de chave de API). Para relatar falhas de segurança, consulte [SECURITY.md](SECURITY.md).
+
 ## Como Citar (Obrigatório)
 
 Qualquer publicação científica, TCC, relatório, dashboard ou aplicação que utilize os dados fornecidos pela API deve citar a plataforma, o DOI oficial e as fontes originais dos dados:
 
 **ABNT**
-> NUSCH, G. S.; RUIZ, M. S.; FERREIRA, R. S.; RIBEIRO, R. B.; GOMES, K. L.; LIMA, M. M. S.; BEZERRA, V. L. V.; SAMPAIO, A. F. P. **NPH-Client: API e pacote Python para dados hidro-meteoceanográficos da Baixada Santista**. Versão 1.0.1. Santos: Núcleo de Pesquisas Hidrodinâmicas da Universidade Santa Cecília (NPH-UNISANTA), 2026. DOI: 10.5281/zenodo.24142963. Disponível em: https://nph.unisanta.br/ssbs/pt.
+> NUSCH, G. S.; RUIZ, M. S.; FERREIRA, R. S.; RIBEIRO, R. B.; GOMES, K. L.; LIMA, M. M. S.; BEZERRA, V. L. V.; SAMPAIO, A. F. P. **NPH-Client: API e pacote Python para dados hidro-meteoceanográficos da Baixada Santista**. Versão 1.0.2. Santos: Núcleo de Pesquisas Hidrodinâmicas da Universidade Santa Cecília (NPH-UNISANTA), 2026. DOI: 10.5281/zenodo.24142963. Disponível em: https://nph.unisanta.br/ssbs/pt.
 
 **APA**
-> Nusch, G. S., Ruiz, M. S., Ferreira, R. S., Ribeiro, R. B., Gomes, K. L., Lima, M. M. S., Bezerra, V. L. V., & Sampaio, A. F. P. (2026). *NPH-Client: API e pacote Python para dados hidro-meteoceanográficos da Baixada Santista* (Versão 1.0.1) [Software]. Núcleo de Pesquisas Hidrodinâmicas da Universidade Santa Cecília (NPH-UNISANTA). https://doi.org/10.5281/zenodo.24142963
+> Nusch, G. S., Ruiz, M. S., Ferreira, R. S., Ribeiro, R. B., Gomes, K. L., Lima, M. M. S., Bezerra, V. L. V., & Sampaio, A. F. P. (2026). *NPH-Client: API e pacote Python para dados hidro-meteoceanográficos da Baixada Santista* (Versão 1.0.2) [Software]. Núcleo de Pesquisas Hidrodinâmicas da Universidade Santa Cecília (NPH-UNISANTA). https://doi.org/10.5281/zenodo.24142963
 
 **BibTeX**
 ```bibtex
@@ -145,7 +158,7 @@ Qualquer publicação científica, TCC, relatório, dashboard ou aplicação que
   title        = {{NPH-Client: API e pacote Python para dados hidro-meteoceanográficos da Baixada Santista}},
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {1.0.1},
+  version      = {1.0.2},
   doi          = {10.5281/zenodo.24142963},
   url          = {[https://doi.org/10.5281/zenodo.24142963](https://doi.org/10.5281/zenodo.24142963)}
 }

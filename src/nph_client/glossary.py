@@ -131,6 +131,5 @@ def resolve_model_id(model_id: int | str) -> int:
         return 12 if "wave" in low else 11
 
     raise ValueError(
-        f"Modelo desconhecido: '{model_id}'. "
-        "Informe o ID inteiro ou um nome válido do glossário."
+        f"Modelo desconhecido: '{model_id}'. Informe o ID inteiro ou um nome válido do glossário."
     )

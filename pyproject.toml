@@ -54,7 +54,19 @@ Documentation = "https://nph.unisanta.br/ssbs/pt"
 Changelog = "https://nph.unisanta.br/ssbs/pt/docs/about/release"
 Repository = "https://github.com/nphunisanta/nph-client"
 Issues = "https://github.com/nphunisanta/nph-client/issues"
-Zenodo = "https://doi.org/10.5281/zenodo.24142964"
+Zenodo = "https://doi.org/10.5281/zenodo.24142963"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

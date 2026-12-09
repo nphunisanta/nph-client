@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import date, datetime, timedelta
-from typing import Sequence
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
@@ -10,7 +10,7 @@ import pandas as pd
 from matplotlib.figure import Figure
 
 from .client import NPHClient
-from .plotting import AxisConfig, PALETTE_MAP, _annotate_peaks, plot_series
+from .plotting import PALETTE_MAP, AxisConfig, _annotate_peaks, plot_series
 from .processing import resample_hourly_level, resample_hourly_rain
 from .thresholds import Threshold, get_ppdc_sea_level_thresholds
 
@@ -42,9 +42,7 @@ def _fetch_series(
     time_offset: timedelta | None,
 ) -> pd.DataFrame:
     start = start_date or (date.today() - timedelta(days=7))
-    end = end_date or (
-        datetime.now() + timedelta(days=3) if is_forecast else datetime.now()
-    )
+    end = end_date or (datetime.now() + timedelta(days=3) if is_forecast else datetime.now())
     if is_forecast:
         return client.get_forecasts(
             stations=stations,
@@ -262,11 +260,7 @@ def plot_combinado_nivel_precipitacao(
     is_nivel_prev = _is_forecast_mode(tipo_dado_nivel)
     is_chuva_prev = _is_forecast_mode(tipo_dado_chuva)
 
-    cli = client or (
-        NPHClient(api_key=api_key)
-        if (df_nivel is None or df_chuva is None)
-        else None
-    )
+    cli = client or (NPHClient(api_key=api_key) if (df_nivel is None or df_chuva is None) else None)
 
     if df_nivel is None and cli is not None and stations_nivel is not None:
         df_nivel = _fetch_series(
@@ -318,7 +312,9 @@ def plot_combinado_nivel_precipitacao(
 
     if title is None:
         if is_nivel_prev and is_chuva_prev:
-            title = f"Gráfico Combinado: Nível ({model_nivel}) e Chuva ({model_chuva}) (NPH-UNISANTA)"
+            title = (
+                f"Gráfico Combinado: Nível ({model_nivel}) e Chuva ({model_chuva}) (NPH-UNISANTA)"
+            )
         elif is_nivel_prev:
             title = f"Gráfico Combinado: Nível ({model_nivel}) e Chuva Medida (NPH-UNISANTA)"
         elif is_chuva_prev:
@@ -499,7 +495,9 @@ def plot_medido_previsao(
             idx = all_stations.index(col)
             c = color_medido or (palette[idx % len(palette)] if is_multi else "#e63946")
             label = f"{col} (Medido)" if not str(col).endswith("(Medido)") else str(col)
-            ax.plot(series.index, series.values, color=c, linewidth=1.8, linestyle="--", label=label)
+            ax.plot(
+                series.index, series.values, color=c, linewidth=1.8, linestyle="--", label=label
+            )
             if show_peaks and peaks_source in ("both", "medido"):
                 _annotate_peaks(ax, series, color=c, prefix="Med ")
 
@@ -522,7 +520,9 @@ def plot_medido_previsao(
         ax.yaxis.set_major_locator(mticker.MultipleLocator(step_to_use))
 
     if show_thresholds and (thresholds is not None or is_sea_level):
-        active_thresholds = thresholds if thresholds is not None else get_ppdc_sea_level_thresholds()
+        active_thresholds = (
+            thresholds if thresholds is not None else get_ppdc_sea_level_thresholds()
+        )
         y_top = max(ax.get_ylim())
         for t in active_thresholds:
             ax.axhline(
