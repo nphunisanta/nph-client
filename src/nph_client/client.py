@@ -3,8 +3,9 @@ from __future__ import annotations
 import logging
 import os
 import time
+from collections.abc import Sequence
 from datetime import date, datetime, timedelta
-from typing import Any, Sequence
+from typing import Any
 
 import pandas as pd
 import requests
@@ -106,8 +107,7 @@ class NPHClient:
             return response.json()
         except ValueError as exc:
             raise NPHAPIError(
-                f"Resposta inesperada (não-JSON) em GET {endpoint}: "
-                f"{response.text[:200]}",
+                f"Resposta inesperada (não-JSON) em GET {endpoint}: {response.text[:200]}",
                 status_code=response.status_code,
             ) from exc
 

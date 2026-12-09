@@ -126,9 +126,7 @@ def _plot_on_axis(ax: Axes, df: pd.DataFrame, conf: AxisConfig) -> None:
         return
 
     cols = conf.columns if conf.columns else list(df.columns)
-    palette = conf.custom_colors or PALETTE_MAP.get(
-        conf.color_palette, PALETTE_MAP["default"]
-    )
+    palette = conf.custom_colors or PALETTE_MAP.get(conf.color_palette, PALETTE_MAP["default"])
 
     for idx, col in enumerate(cols):
         if col not in df.columns:
@@ -252,11 +250,7 @@ def plot_series(
     if isinstance(x_lim, tuple) and len(x_lim) == 2:
         ax1.set_xlim(x_lim[0], x_lim[1])
     elif x_lim is True:
-        indices = [
-            d.index
-            for d in (df_primary, df_secondary)
-            if d is not None and not d.empty
-        ]
+        indices = [d.index for d in (df_primary, df_secondary) if d is not None and not d.empty]
         if indices:
             min_x = min(idx.min() for idx in indices)
             max_x = max(idx.max() for idx in indices)

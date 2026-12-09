@@ -93,6 +93,7 @@ def test_get_stations_returns_indexed_dataframe():
     assert list(df.index) == ["351", "411"]
     assert "station_name" in df.columns
 
+
 def test_measurements_and_forecasts_share_tz_naive_index():
     client = NPHClient("test-key")
     meas_payload = [
@@ -135,6 +136,7 @@ def test_measurements_and_forecasts_share_tz_naive_index():
     assert df_m.index.tz is None
     assert df_f.index.tz is None
     assert df_m.index[0] == df_f.index[0] == pd.Timestamp("2026-01-01 00:00:00")
+
 
 def test_get_measurements_primary_and_time_offset():
     client = NPHClient("test-key")
@@ -204,9 +206,7 @@ def test_get_forecasts_accepts_glossary_names():
         }
     ]
 
-    with patch.object(
-        client._session, "get", return_value=_mock_response(payload)
-    ) as mock_get:
+    with patch.object(client._session, "get", return_value=_mock_response(payload)) as mock_get:
         df = client.get_forecasts(
             stations=[351],
             model_id="MOHID",

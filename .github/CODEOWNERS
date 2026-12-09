@@ -1,0 +1,10 @@
+# Mantenedor padrão para todo o repositório
+* @Nuschhz
+
+# Núcleo da biblioteca
+/src/nph_client/ @Nuschhz
+
+# Empacotamento, licença, workflows e governança
+/.github/ @Nuschhz
+/pyproject.toml @Nuschhz
+/LICENSE @Nuschhz
